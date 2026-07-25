@@ -1,0 +1,10 @@
+sv\org\arrupe\www\bodega_cepa\rest\RestApplication.class
+sv\org\arrupe\www\bodega_cepa\resources\JakartaEE10Resource.class
+sv\org\arrupe\www\bodega_cepa\model\Producto.class
+sv\org\arrupe\www\bodega_cepa\DAO\ProductoDAO.class
+sv\org\arrupe\www\bodega_cepa\JakartaRestConfiguration.class
+sv\org\arrupe\www\bodega_cepa\model\Categoria.class
+sv\org\arrupe\www\bodega_cepa\rest\ProductoResource.class
+sv\org\arrupe\www\bodega_cepa\DAO\CategoriaDAO.class
+sv\org\arrupe\www\bodega_cepa\model\Connection.class
+sv\org\arrupe\www\bodega_cepa\controller\ProductoBean.class

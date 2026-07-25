@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:metadata>
+    <f:viewParam name="id" value="#{productoBean.idProducto}"/>
+    <f:viewAction action="#{productoBean.cargarProductoParaEditar}"/>
+</f:metadata>
+
+<h:head>
+    <title>Editar Producto - Bodega CEPA</title>
+</h:head>
+
+<h:body>
+
+    <h:form id="formEditar">
+
+        <p:panel header="Editar Producto">
+
+            <p:messages id="messages" showDetail="true" closable="true"/>
+
+            <h:inputHidden value="#{productoBean.productoSeleccionado.id}"/>
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <p:outputLabel for="nombre" value="Nombre:"/>
+                <p:inputText id="nombre"
+                             value="#{productoBean.productoSeleccionado.nombre}"
+                             required="true"
+                             requiredMessage="El nombre es obligatorio"/>
+
+                <p:outputLabel for="categoria" value="Categoría:"/>
+                <p:selectOneMenu id="categoria"
+                                 value="#{productoBean.idCategoriaSeleccionada}"
+                                 required="true"
+                                 requiredMessage="Seleccione una categoría">
+                    <f:selectItems value="#{productoBean.categorias}"
+                                   var="cat"
+                                   itemLabel="#{cat.nombre}"
+                                   itemValue="#{cat.id}"/>
+                </p:selectOneMenu>
+
+                <p:outputLabel for="precio" value="Precio:"/>
+                <p:inputNumber id="precio"
+                               value="#{productoBean.productoSeleccionado.precio}"
+                               symbol="$ "
+                               decimalPlaces="2"
+                               required="true"
+                               requiredMessage="El precio es obligatorio"/>
+
+            </h:panelGrid>
+
+            <br/>
+
+            <p:commandButton value="Actualizar"
+                             action="#{productoBean.guardar()}"
+                             icon="pi pi-check"
+                             styleClass="ui-button-warning"
+                             update="messages"
+                             style="margin-right: 5px"/>
+
+            <p:commandButton value="Cancelar"
+                             action="#{productoBean.irIndex()}"
+                             icon="pi pi-times"
+                             styleClass="ui-button-secondary"
+                             immediate="true"/>
+
+        </p:panel>
+
+    </h:form>
+
+</h:body>
+</html>

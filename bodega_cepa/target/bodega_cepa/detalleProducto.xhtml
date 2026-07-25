@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:metadata>
+    <f:viewParam name="id" value="#{productoBean.idProducto}"/>
+    <f:viewAction action="#{productoBean.cargarProductoParaEditar}"/>
+</f:metadata>
+
+<h:head>
+    <title>Detalle del Producto - Bodega CEPA</title>
+</h:head>
+
+<h:body>
+
+    <h:form id="formDetalle">
+
+        <p:panel header="Detalle del Producto">
+
+            <h:panelGrid columns="2" cellpadding="8">
+
+                <h:outputText value="ID:" style="font-weight:bold"/>
+                <h:outputText value="#{productoBean.productoSeleccionado.id}"/>
+
+                <h:outputText value="Nombre:" style="font-weight:bold"/>
+                <h:outputText value="#{productoBean.productoSeleccionado.nombre}"/>
+
+                <h:outputText value="Categoría:" style="font-weight:bold"/>
+                <h:outputText value="#{productoBean.productoSeleccionado.categoria.nombre}"/>
+
+                <h:outputText value="Precio:" style="font-weight:bold"/>
+                <h:outputText value="#{productoBean.productoSeleccionado.precio}">
+                    <f:convertNumber type="currency" currencySymbol="$"/>
+                </h:outputText>
+
+            </h:panelGrid>
+
+            <br/>
+
+            <p:commandButton value="Volver"
+                             action="#{productoBean.irIndex()}"
+                             icon="pi pi-arrow-left"
+                             styleClass="ui-button-secondary"/>
+
+        </p:panel>
+
+    </h:form>
+
+</h:body>
+</html>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Gestión de Productos - Bodega CEPA</title>
+</h:head>
+
+<h:body>
+
+    <h:form id="formIndex">
+
+        <p:panel header="Gestión de Productos">
+
+            <p:messages id="messages"
+                        showDetail="true"
+                        closable="true"/>
+
+            <p:commandButton value="Agregar producto"
+                             action="#{productoBean.irAgregar()}"
+                             icon="pi pi-plus"
+                             styleClass="ui-button-success"/>
+
+            <br/>
+            <br/>
+
+            <p:dataTable id="tablaProductos"
+                         value="#{productoBean.productos}"
+                         var="producto"
+                         paginator="true"
+                         rows="10"
+                         emptyMessage="No hay productos registrados">
+
+                <p:column headerText="ID">
+                    <h:outputText value="#{producto.id}"/>
+                </p:column>
+
+                <p:column headerText="Nombre">
+                    <h:outputText value="#{producto.nombre}"/>
+                </p:column>
+
+                <p:column headerText="Categoría">
+                    <h:outputText value="#{producto.categoria.nombre}"/>
+                </p:column>
+
+                <p:column headerText="Precio">
+                    <h:outputText value="#{producto.precio}">
+                        <f:convertNumber type="currency"
+                                         currencySymbol="$"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Acciones">
+
+                    <p:commandButton value="Ver"
+                                     action="#{productoBean.irDetalle(producto)}"
+                                     icon="pi pi-eye"
+                                     styleClass="ui-button-info"
+                                     style="margin-right: 5px"/>
+
+                    <p:commandButton value="Editar"
+                                     action="#{productoBean.irEditar(producto)}"
+                                     icon="pi pi-pencil"
+                                     styleClass="ui-button-warning"
+                                     style="margin-right: 5px"/>
+
+                    <p:commandButton value="Eliminar"
+                                    action="#{productoBean.eliminar(producto.id)}"
+                                    icon="pi pi-trash"
+                                    styleClass="ui-button-danger"
+                                    update=":formIndex:tablaProductos :formIndex:messages"
+                                    process="@this">
+
+                       <p:confirm header="Confirmación"
+                                  message="¿Está seguro de eliminar este producto?"
+                                  icon="pi pi-exclamation-triangle"/>
+
+                   </p:commandButton>
+
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+    </h:form>
+
+    <p:confirmDialog global="true">
+        <p:commandButton value="Sí"
+                         type="button"
+                         styleClass="ui-confirmdialog-yes"
+                         icon="pi pi-check"/>
+
+        <p:commandButton value="No"
+                         type="button"
+                         styleClass="ui-confirmdialog-no"
+                         icon="pi pi-times"/>
+    </p:confirmDialog>
+
+</h:body>
+</html>
